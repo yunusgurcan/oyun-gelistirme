@@ -37,13 +37,13 @@ Ana menü, duraklatma, yeniden başlatma ve çıkış akışı vardır. Ana, mü
 
 `game/assets/module8/audio/` içinde vuruş, altın toplama, görev, ölüm, menü tıklaması ve boss için altı özgün 22.050 Hz, 16 bit mono WAV vardır. `examples/AudioForge` dalga biçimlerini oluşturur, baş/son geçişi uygular ve örnekleri en yüksek 0,86 genliğe normalize eder. Vuruşta gürültü ve alçalan kare dalga; toplamada yükselen kare dalga; görevde üç nota kullanılır. Dosyalar Audacity'de açılıp kesme, normalize etme ve yeniden dışa aktarma için uygundur.
 
-**Araç kurulumu:** Bu bilgisayarda Audacity algılanmadı. [Resmî Windows indirme sayfasından](https://www.audacityteam.org/download/windows/) x86_64 sürümü kurulabilir. Kurulum dosyası yerel olarak sağlandığında kurulum ve doğrulama tamamlanabilir.
+**Araç kurulumu doğrulandı:** Audacity 4.0.2, `C:\Program Files\Audacity 4\bin\Audacity4.exe` konumunda. WAV dosyalarını programda açıp kesme, normalizasyon ve yeniden dışa aktarma alıştırmaları yapılabilir.
 
 ## Ders 76 — Oyun müziği
 
 Menü için 120 BPM, savaş için 150 BPM özgün chiptune döngüleri vardır. Her biri melodi, üçgen bas, kick ve hi-hat katmanlarından oluşur. Melodiler `menu_source.mid` ve `battle_source.mid` kaynaklarında da bulunur; LMMS'e alınarak nota ve enstrüman değiştirilebilir. Oyun WAV döngülerini kullanır, müzik geçişlerinde kısa çapraz geçiş uygular.
 
-**Araç kurulumu:** Bu bilgisayarda LMMS algılanmadı. [Resmî indirme sayfasından](https://www.lmms.io/download) Windows sürümü kurulabilir. Yerel kurulum dosyası sağlandığında program ve MIDI içe aktarma doğrulanabilir.
+**Araç kurulumu doğrulandı:** LMMS 1.2.2, `C:\Program Files\LMMS\lmms.exe` konumunda. `lmms.exe --version` sürümü doğruladı. MIDI kaynakları programın **File → Import** menüsünden açılabilir; arayüzde içe aktarma ayrıca elle değerlendirilebilir.
 
 ## Ders 77 — Godot ses yönetimi
 

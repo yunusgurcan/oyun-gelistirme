@@ -23,7 +23,7 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Yıldız toplama
 | 5 | Godot C# ile hareket, fizik, animasyon ve platform oyunu | Tamamlandı |
 | 6 | Savaş, envanter, XP, yetenek, dalga, ekonomi ve JSON kayıt | Tamamlandı |
 | 7 | Zindan, ileri TileSet, navigasyon, düşman yapay zekâsı, boss, NPC ve denge | Tamamlandı |
-| 8 | Arayüz, ses, müzik, parçacık, shader ve oyun hissi | Prototip hazır; Audacity/LMMS kurulumu bekliyor |
+| 8 | Arayüz, ses, müzik, parçacık, shader ve oyun hissi | Tamamlandı |
 | 9 | Kullanıcı belirleyecek | Bekliyor |
 | 10 | Kullanıcı belirleyecek | Bekliyor |
 
