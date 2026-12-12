@@ -1,6 +1,6 @@
 # Yıldız Toplayıcı
 
-Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Yıldız toplama fikri için ilk üstten görünümlü sahne, piksel sanat paketi, animasyonlar ve oynanabilir bir platform bölümü hazırdır. `examples/ConsoleRpg` C# konularını çalışmak için bağımsız bir konsol oyunudur; sonraki modüller kullanıcı tarafından belirlenir.
+Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Yıldız toplama fikri için üstten görünümlü sahne, piksel sanat paketi, animasyonlar, platform bölümü ve savaş/ilerleme arenası hazırdır. `examples/ConsoleRpg` C# konularını çalışmak için bağımsız bir konsol oyunudur; sonraki modüller kullanıcı tarafından belirlenir.
 
 ## Klasörler
 
@@ -21,7 +21,7 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Yıldız toplama
 | 3 | Piksel animasyonu, efektler, tileset ve sprite sheet | Tamamlandı |
 | 4 | C# temelleri ve konsol RPG | Tamamlandı |
 | 5 | Godot C# ile hareket, fizik, animasyon ve platform oyunu | Tamamlandı |
-| 6 | Kullanıcı belirleyecek | Bekliyor |
+| 6 | Savaş, envanter, XP, yetenek, dalga, ekonomi ve JSON kayıt | Tamamlandı |
 | 7 | Kullanıcı belirleyecek | Bekliyor |
 | 8 | Kullanıcı belirleyecek | Bekliyor |
 | 9 | Kullanıcı belirleyecek | Bekliyor |
@@ -36,6 +36,8 @@ Modül 3 ayrıntıları: [ders notları](docs/modul-3.md), [durum](docs/modul-3-
 Modül 4 ayrıntıları: [ders notları](docs/modul-4.md), [durum](docs/modul-4-durum.md). Konsol RPG: `dotnet run --project examples/ConsoleRpg/ConsoleRpg.csproj` (`-- --demo` otomatik oynatır, `-- --self-test` kuralları doğrular).
 
 Modül 5 ayrıntıları: [ders notları](docs/modul-5.md), [durum](docs/modul-5-durum.md). Godot'ta `game/scenes/platform_level.tscn` veya `game/scenes/movement_lab.tscn` sahnesini açıp F6 ile çalıştırın.
+
+Modül 6 ayrıntıları: [ders notları](docs/modul-6.md), [durum](docs/modul-6-durum.md). Godot'ta `game/scenes/progression_arena.tscn` sahnesini açıp F6 ile çalıştırın.
 
 GitHub deposu: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Yerel `main` branch'i `origin/main` dalını izliyor.
 

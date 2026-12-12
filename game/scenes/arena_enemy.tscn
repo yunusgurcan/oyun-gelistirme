@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/module6/ArenaEnemy.cs" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/module6/HealthComponent.cs" id="2_health"]
+[ext_resource type="Script" path="res://scripts/module6/Hurtbox.cs" id="3_hurtbox"]
+[ext_resource type="Script" path="res://scripts/module6/AttackHitbox.cs" id="4_hitbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(14, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
+radius = 10.0
+
+[node name="ArenaEnemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.95, 0.36, 0.32, 1)
+polygon = PackedVector2Array(-7, -8, 7, -8, 7, 8, -7, 8)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 32
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 128
+script = ExtResource("4_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+shape = SubResource("CircleShape2D_contact")

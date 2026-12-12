@@ -111,14 +111,15 @@ public partial class PlatformPlayer : CharacterBody2D
         if (WasReady) _sprite.AnimationFinished -= OnAnimationFinished;
     }
 
-    public void PlayAttack()
+    public void PlayAttack(string animation = "sword_down")
     {
         _attacking = true;
-        _sprite.Play("sword_down");
+        _sprite.Play(animation);
     }
 
     private void OnAnimationFinished()
     {
-        if (_sprite.Animation == "sword_down") _attacking = false;
+        string animation = _sprite.Animation.ToString();
+        if (animation is "sword_down" or "combo_down" or "ranged_down" or "magic_down") _attacking = false;
     }
 }

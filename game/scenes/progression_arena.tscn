@@ -1,0 +1,102 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/module6/ProgressionArena.cs" id="1_arena"]
+[ext_resource type="Script" path="res://scripts/module5/PlatformPlayer.cs" id="2_player"]
+[ext_resource type="Script" path="res://scripts/module6/HealthComponent.cs" id="3_health"]
+[ext_resource type="Script" path="res://scripts/module6/Hurtbox.cs" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/module6/SpawnManager.cs" id="5_spawn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(320, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(12, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(12, 24)
+
+[node name="ProgressionArena" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_arena")
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.055, 0.08, 0.14, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 180, 0, 180)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(160, 170)
+collision_layer = 1
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.24, 0.49, 0.46, 1)
+polygon = PackedVector2Array(-160, -10, 160, -10, 160, 10, -160, 10)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(48, 120)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1, 1)
+enabled = false
+
+[node name="Health" type="Node" parent="Player"]
+script = ExtResource("3_health")
+MaxHealth = 40
+InvulnerabilitySeconds = 0.6
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 128
+collision_mask = 32
+script = ExtResource("4_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="SpawnManager" type="Node" parent="."]
+script = ExtResource("5_spawn")
+
+[node name="AutosaveTimer" type="Timer" parent="."]
+wait_time = 20.0
+autostart = true
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="Hud"]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 316.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 8
+
+[node name="HealthBar" type="ProgressBar" parent="Hud"]
+offset_left = 7.0
+offset_top = 31.0
+offset_right = 130.0
+offset_bottom = 40.0
+show_percentage = false
+
+[node name="XpBar" type="ProgressBar" parent="Hud"]
+offset_left = 7.0
+offset_top = 43.0
+offset_right = 130.0
+offset_bottom = 52.0
+show_percentage = false
+
+[node name="Help" type="Label" parent="Hud"]
+offset_left = 7.0
+offset_top = 163.0
+offset_right = 319.0
+offset_bottom = 179.0
+theme_override_font_sizes/font_size = 7
+text = "K saldır | TAB silah | Q yetenek | I çanta | B mağaza | T ağaç | F5/F9 kayıt"

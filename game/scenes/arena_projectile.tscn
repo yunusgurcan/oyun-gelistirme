@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/module6/ArenaProjectile.cs" id="1_projectile"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
+radius = 3.0
+
+[node name="ArenaProjectile" type="Area2D"]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("1_projectile")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bullet")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(1, 0.84, 0.36, 1)
+polygon = PackedVector2Array(-3, -2, 3, -2, 3, 2, -3, 2)
