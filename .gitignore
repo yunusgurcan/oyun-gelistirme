@@ -13,6 +13,8 @@ tools/
 *.zip
 .local-appdata/
 .nuget-packages/
+.vscode-data/
+.vscode-extensions/
 
 # İşletim sistemi
 .DS_Store

@@ -1,16 +1,16 @@
 # Yıldız Toplayıcı
 
-Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Oyuncu yön tuşlarıyla hareket ederek yıldızları toplar. Modül 1 kapsamında ilk sahne ve hareket hazırlanır; sonraki modüller kullanıcı tarafından belirlenir.
+Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun döngüsünde oyuncu yıldızları toplar. Modül 1 kapsamında ilk sahne ve karakter hareketi hazırlanmıştır; sonraki modüller kullanıcı tarafından belirlenir.
 
 ## Klasörler
 
 - `game/`: Godot proje dosyaları, sahneler, scriptler ve görseller
 - `docs/`: oyun tasarım dokümanı ve modül notları
-- `tools/`: proje için taşınabilir araçlar (indirildiğinde)
+- `tools/`: Godot .NET ve LibreSprite kurulumları (Git deposuna alınmaz)
 
 ## Çalıştırma
 
-Godot .NET 4.8 ile `game/project.godot` dosyasını açın. C# projesini derleyip F6 ile ilk sahneyi çalıştırın. Godot henüz bu bilgisayara indirilemediği için bu adım burada doğrulanamadı. Ağ erişimi olduğunda `NuGet.Config` Godot C# paketinin nuget.org üzerinden indirilmesine izin verir.
+`tools` altındaki Godot .NET 4.8 ile `game/project.godot` dosyasını açın. C# projesini derleyip F6 ile ilk sahneyi çalıştırın. Otomatik kontrol: `godot --headless --path game --script res://tests/player_smoke.gd` (Godot EXE'sinin tam yolunu kullanın). Godot'un yerel C# paketleri `NuGet.Config` içinde kaynak olarak ayarlıdır.
 
 ## Modül durumu
 

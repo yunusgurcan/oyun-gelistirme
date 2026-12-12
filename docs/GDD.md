@@ -42,7 +42,7 @@ Sınırlı palet, koyu arka plan, yüksek kontrastlı mavi karakter ve altın y�
 
 ## 7. Teknik yapı
 
-- Motor: Godot .NET 4.8; dil: C#; hedef framework: .NET 8.
+- Motor: Godot .NET 4.8; dil: C#; hedef framework: .NET 10.
 - `game/scenes/main.tscn`: ilk sahne ve sahne ağacı.
 - `game/scripts/Player.cs`: hareket ve ekran sınırı.
 - `game/assets/characters/player.png`: 16×16 karakter.
@@ -51,4 +51,4 @@ Sınırlı palet, koyu arka plan, yüksek kontrastlı mavi karakter ve altın y�
 
 ## 8. Modül 1 kabul ölçütü
 
-Godot .NET editöründe proje açılmalı, C# derlemesi geçmeli ve ilk sahnede karakter yön tuşlarıyla hareket etmelidir. Bu bilgisayarda Godot henüz indirilemediğinden çalışma doğrulaması bekliyor.
+Godot .NET editörü sahneyi içe aktardı; C# derlemesi geçti. Sahne başsız modda açıldı ve otomatik test yön girdisiyle karakterin hareket ettiğini doğruladı. Görsel pencere ve editörde elle kontrol, kullanıcı alıştırması olarak kaldı.

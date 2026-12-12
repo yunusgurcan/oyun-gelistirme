@@ -32,25 +32,25 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **3.1** Geliştirme klasörleri `game/scenes`, `game/scripts`, `game/assets/characters`, `docs`, `examples` olarak oluşturuldu.
 
-**3.2–3.3** Windows için [resmî Godot .NET indirme sayfasındaki](https://godotengine.org/download/windows/) x86_64 paketi gerekir. Godot taşınabilirdir; arşivi açıp EXE'yi çalıştırmak yeterlidir. Bu ortamdan indirme bağlantısına erişilemediği için editör kurulamadı.
+**3.2–3.3** Godot .NET 4.8 x86_64 paketi `tools/` altına kurulmuş ve `--version` ile doğrulanmıştır. Godot taşınabilirdir; mevcut EXE doğrudan çalışır.
 
-**3.4–3.5** `game/project.godot` ve `game/scenes/main.tscn` hazırdır. Godot açıldığında proje içe aktarılmalı, C# derlenmeli ve F6 ile sahne çalıştırılmalıdır.
+**3.4–3.5** `game/project.godot` ve `game/scenes/main.tscn` hazırdır. Godot başsız editör modunda projeyi ve PNG'yi içe aktardı. Sahne başsız modda ve hareket testiyle çalıştı; F6 ile görsel kontrol yapılabilir.
 
 ## Ders 4 — .NET SDK ve VS Code
 
-**4.1** .NET SDK 9.0.318 ve 10.0.401 yüklü; `dotnet --info` ile doğrulandı. Proje .NET 8 hedefler; 9/10 SDK bunu derleyebilir, fakat Godot paketinin NuGet'ten gelmesi gerekir.
+**4.1** .NET SDK 9.0.318 ve 10.0.401 yüklü; `dotnet --info` ile doğrulandı. Godot 4.8'in birlikte gelen C# paketleri .NET 10 hedeflediği için oyun projesi de .NET 10 hedefler.
 
 **4.2** `examples/GameLoopDemo` bir C# konsol uygulamasıdır. `dotnet run --project examples/GameLoopDemo` ile FPS alıştırması çalışır.
 
-**4.3** VS Code kurulu. `.vscode/extensions.json` C# ve Godot eklentilerini önerir; ağ erişimi engeli nedeniyle eklentilerin kurulumu doğrulanamadı.
+**4.3** VS Code kurulu. `.vscode/extensions.json` C# ve Godot Tools eklentilerini önerir. Eklenti yükleme denemesi `EACCES` hatasıyla başarısız oldu; kurulum bekliyor.
 
-**4.4** Godot editöründe **Editor Settings → Dotnet → Editor** kısmından harici editör olarak VS Code seçilir. Editör kurulunca bu ayar yapılmalı.
+**4.4** `.vscode/settings.json` Godot EXE yolunu VS Code için ayarlar. Godot'ta **Editor Settings → Dotnet → Editor** bölümünden harici editör olarak VS Code seçilmeli. Gerekirse **Text Editor → External** içinde VS Code yürütülebilir dosyası ve `{project} --goto {file}:{line}:{col}` bayrakları ayarlanır.
 
-**4.5–4.6** İlk C# scripti `Player.cs` yazıldı. Godot.NET.Sdk paketi yerel önbellekte bulunmadığı ve ağa çıkılamadığı için oyun projesinin derlemesi bekliyor.
+**4.5–4.6** İlk C# scripti `Player.cs` yazıldı. Godot'un sağladığı yerel NuGet paketleriyle proje .NET 10 için 0 hatayla derlendi. Sahneye bağlı script hareket testinden geçti.
 
 ## Ders 5 — LibreSprite
 
-**5.1** [LibreSprite sürümleri](https://github.com/LibreSprite/LibreSprite/releases/latest) içinden Windows x86_64 paketi kullanılabilir. Ağ erişimi nedeniyle kurulamadı.
+**5.1** LibreSprite 1.3 `tools/LibreSprite` içinde kurulu; `--version` ile doğrulandı.
 
 **5.2** Program açıldığında tuval merkezde, araçlar solda, renk paleti altta ve katman/zaman çizelgesi alt bölgededir. Arayüz sürüme göre değişebilir; kurulum sonrası uygulamada incelenmeli.
 
@@ -58,7 +58,7 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **5.4** `game/assets/characters/palette.gpl` sınırlı karakter paletini içerir.
 
-**5.5–5.6** 16×16 şeffaf karakter `player.png` olarak oluşturuldu ve sahneye bağlandı. LibreSprite kurulduğunda PNG açılıp gerekirse düzenlenebilir. PNG üretim kodu aynı klasördedir.
+**5.5–5.6** 16×16 şeffaf karakter `player.png` olarak oluşturuldu ve sahneye bağlandı. LibreSprite ile düzenlenebilir `player.ase` dosyası da üretildi. PNG üretim kodu aynı klasördedir.
 
 ## Ders 6 — Git ve GitHub
 
@@ -70,7 +70,7 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 ## Ders 7 — Godot arayüzü
 
-**7.1–7.6** Scene paneli node ağacını, Inspector seçili node özelliklerini, FileSystem proje dosyalarını gösterir. 2D alanı nesneleri yerleştirmek içindir. Output logları, Debugger hata ve çalışma bilgilerini gösterir. Godot kurulduğunda `Main → Player → Sprite2D` ağacını bu panellerde inceleyin.
+**7.1–7.6** Scene paneli node ağacını, Inspector seçili node özelliklerini, FileSystem proje dosyalarını gösterir. 2D alanı nesneleri yerleştirmek içindir. Output logları, Debugger hata ve çalışma bilgilerini gösterir. Godot'ta `Main → Player → Sprite2D` ağacını bu panellerde inceleyin.
 
 **7.7** Project Settings içinde ana sahne, 320×180 viewport, 960×540 pencere ve uyumluluk renderer'ı `project.godot` dosyasında ayarlı. Piksel filtrasyonu sahne kökünde `Nearest` olarak ayarlandı.
 
@@ -84,7 +84,7 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **8.7** Signal olay bildirimidir. Yıldız için ileride `Area2D.BodyEntered` sinyaliyle toplama algılanacak.
 
-**8.8** Basit `main.tscn` sahnesi oluşturuldu; çalıştırma Godot kurulumu sonrasında doğrulanmalı.
+**8.8** Basit `main.tscn` sahnesi oluşturuldu; başsız çalışma ve hareket testi geçti.
 
 ## Ders 9 — Koordinat ve çözünürlük
 
@@ -102,6 +102,6 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **10.1–10.8** Konsept, platform, mekanikler, karakter, düşman önerisi, sanat tarzı, kurallar ve klasör mimarisi `docs/GDD.md` içinde.
 
-**10.9** İlk sahne dosyası hazır; editörde açılıp çalıştırma bekliyor.
+**10.9** İlk sahne dosyası hazır; Godot içinde başsız çalıştırma ve hareket testi geçti. Editörde görsel kontrol yapılabilir.
 
 **10.10** Modül sonu kontrol listesi ve eksikler `docs/modul-1-durum.md` içinde tutulur.
