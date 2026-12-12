@@ -4,6 +4,16 @@ using Godot;
 public partial class DungeonGame : Node2D
 {
     [Export] public int Seed { get; set; } = 7319;
+    [Export] public bool ShowLegacyHud { get; set; } = true;
+    [Export] public bool UseRemappableControls { get; set; }
+    public event Action<int, int>? PlayerDamaged;
+    public event Action<Vector2, EnemyKind>? EnemyHit;
+    public event Action<Vector2, EnemyKind>? EnemyKilled;
+    public event Action<Vector2>? LootCollected;
+    public event Action? QuestCompleted;
+    public event Action? Victory;
+    public event Action<string>? Notice;
+    public event Action? DungeonStarted;
     public DungeonMap Map { get; private set; } = null!;
     public AStarGrid2D PathGrid { get; private set; } = null!;
     public CharacterBody2D Player { get; private set; } = null!;
@@ -73,11 +83,12 @@ public partial class DungeonGame : Node2D
         }
         _boss = AddEnemy(EnemyKind.Boss, Map.World(Map.Boss), 4);
         ShowDialog("Bilge [E]: görev al • WASD: hareket • Boşluk: saldırı • J: günlük • R: aynı zindan");
+        DungeonStarted?.Invoke();
     }
 
     private void BuildHud()
     {
-        var layer = new CanvasLayer(); AddChild(layer);
+        var layer = new CanvasLayer { Name = "LegacyHud", Visible = ShowLegacyHud }; AddChild(layer);
         var panel = new ColorRect { Color = new Color(0.035f, 0.05f, 0.09f, 0.88f), OffsetRight = 320, OffsetBottom = 39 };
         layer.AddChild(panel);
         _hud = new Label { Position = new Vector2(4, 2) };
@@ -167,12 +178,14 @@ public partial class DungeonGame : Node2D
         if (_dialogTime == 0 && _dialogNode == null) { _dialog.Text = ""; _dialogPanel.Visible = false; }
         if (PlayerHealth > 0 && !Won)
         {
-            Vector2 input = new((Input.IsKeyPressed(Key.D) || Input.IsKeyPressed(Key.Right) ? 1 : 0) - (Input.IsKeyPressed(Key.A) || Input.IsKeyPressed(Key.Left) ? 1 : 0),
-                (Input.IsKeyPressed(Key.S) || Input.IsKeyPressed(Key.Down) ? 1 : 0) - (Input.IsKeyPressed(Key.W) || Input.IsKeyPressed(Key.Up) ? 1 : 0));
+            Vector2 input = UseRemappableControls
+                ? new Vector2((Input.IsActionPressed("move_right") ? 1 : 0) - (Input.IsActionPressed("move_left") ? 1 : 0), (Input.IsActionPressed("move_down") ? 1 : 0) - (Input.IsActionPressed("move_up") ? 1 : 0))
+                : new Vector2((Input.IsKeyPressed(Key.D) || Input.IsKeyPressed(Key.Right) ? 1 : 0) - (Input.IsKeyPressed(Key.A) || Input.IsKeyPressed(Key.Left) ? 1 : 0),
+                    (Input.IsKeyPressed(Key.S) || Input.IsKeyPressed(Key.Down) ? 1 : 0) - (Input.IsKeyPressed(Key.W) || Input.IsKeyPressed(Key.Up) ? 1 : 0));
             Player.Velocity = input.Normalized() * 83;
             Player.MoveAndSlide();
-            if (Input.IsKeyPressed(Key.Space) && _attackCooldown <= 0) Attack();
-            if (Player.GlobalPosition.DistanceTo(_exitPosition) < 12 && Quest.RewardClaimed) { Won = true; ShowDialog("Zindan tamamlandı! N: yeni tohum • R: tekrar"); }
+            if ((UseRemappableControls ? Input.IsActionPressed("attack") : Input.IsKeyPressed(Key.Space)) && _attackCooldown <= 0) Attack();
+            if (Player.GlobalPosition.DistanceTo(_exitPosition) < 12 && Quest.RewardClaimed) { Won = true; ShowDialog("Zindan tamamlandı! N: yeni tohum • R: tekrar"); Victory?.Invoke(); }
             CollectLoot();
             for (int i = 0; i < Map.Rooms.Count; i++)
             {
@@ -189,10 +202,10 @@ public partial class DungeonGame : Node2D
     public override void _Input(InputEvent @event)
     {
         if (@event is not InputEventKey key || !key.Pressed || key.Echo || Map == null) return;
-        if (key.Keycode == Key.R) StartDungeon(Seed);
-        if (key.Keycode == Key.N) StartDungeon(Seed + 1);
-        if (key.Keycode == Key.E && Player.GlobalPosition.DistanceTo(_npcPosition) < 25) InteractNpc();
-        if (key.Keycode == Key.J) ShowDialog($"GÜNLÜK • {DungeonDialogue.Sage.QuestTitle}: {Quest.Status} • Altın {Coins}");
+        if (UseRemappableControls ? @event.IsActionPressed("restart") : key.Keycode == Key.R) StartDungeon(Seed);
+        if (UseRemappableControls ? @event.IsActionPressed("new_seed") : key.Keycode == Key.N) StartDungeon(Seed + 1);
+        if ((UseRemappableControls ? @event.IsActionPressed("interact") : key.Keycode == Key.E) && Player.GlobalPosition.DistanceTo(_npcPosition) < 25) InteractNpc();
+        if (UseRemappableControls ? @event.IsActionPressed("journal") : key.Keycode == Key.J) ShowDialog($"GÜNLÜK • {DungeonDialogue.Sage.QuestTitle}: {Quest.Status} • Altın {Coins}");
         if (key.Keycode == Key.Key1) ChooseDialogue(1);
         if (key.Keycode == Key.Key2) ChooseDialogue(2);
     }
@@ -210,12 +223,14 @@ public partial class DungeonGame : Node2D
         if (_hurtCooldown > 0 || PlayerHealth <= 0) return;
         int actual = DungeonBalance.ApplyArmor(damage, 1);
         PlayerHealth = Math.Max(0, PlayerHealth - actual); Metrics.DamageTaken += actual;
+        PlayerDamaged?.Invoke(actual, PlayerHealth);
         _hurtCooldown = 0.65f;
         if (PlayerHealth == 0) { Metrics.Deaths++; ShowDialog("Yenildin. R ile aynı tohumdan yeniden başla."); }
     }
 
     public void EnemyDied(DungeonEnemy enemy)
     {
+        EnemyKilled?.Invoke(enemy.GlobalPosition, enemy.Kind);
         Enemies.Remove(enemy); Metrics.Kills++;
         int nextLevel = 1 + Metrics.Kills / 3;
         if (nextLevel > PlayerLevel)
@@ -238,6 +253,7 @@ public partial class DungeonGame : Node2D
             Vector2I cell = Map.Loot[i];
             Map.Loot.RemoveAt(i); Coins += 5; Metrics.Coins += 5;
             if (_lootMarkers.Remove(cell, out Node2D? marker)) marker.QueueFree();
+            LootCollected?.Invoke(Map.World(cell));
             ShowDialog("Hazine +5 altın");
         }
     }
@@ -250,7 +266,7 @@ public partial class DungeonGame : Node2D
             DialogueNode node = DungeonDialogue.Nodes[_dialogNode];
             ShowDialog($"{DungeonDialogue.Sage.Name}: {node.Line}\n[1] {node.Choices[0].Text}  [2] {node.Choices[1].Text}");
         }
-        else if (Quest.Claim()) { Coins += 50; Metrics.Coins += 50; PlayerHealth = Math.Min(DungeonBalance.PlayerMaxHealth(PlayerLevel), PlayerHealth + 30); ShowDialog("Bilge: Başardın! +50 altın, +30 can. Çıkış açıldı."); }
+        else if (Quest.Claim()) { Coins += 50; Metrics.Coins += 50; PlayerHealth = Math.Min(DungeonBalance.PlayerMaxHealth(PlayerLevel), PlayerHealth + 30); ShowDialog("Bilge: Başardın! +50 altın, +30 can. Çıkış açıldı."); QuestCompleted?.Invoke(); }
         else if (Quest.RewardClaimed) ShowDialog("Bilge: Çıkış, muhafızın odasında.");
         else ShowDialog($"Bilge: {Quest.Status}");
     }
@@ -271,7 +287,9 @@ public partial class DungeonGame : Node2D
         ShowDialog($"{DungeonDialogue.Sage.Name}: {DungeonDialogue.Nodes[choice.Next].Line}");
     }
 
-    private void ShowDialog(string text) { _dialog.Text = text; _dialogPanel.Visible = true; _dialogTime = 3.8f; }
+    private void ShowDialog(string text) { _dialog.Text = text; _dialogPanel.Visible = true; _dialogTime = 3.8f; Notice?.Invoke(text); }
+
+    public void ReportEnemyHit(Vector2 position, EnemyKind kind) => EnemyHit?.Invoke(position, kind);
 
     public void SpawnProjectile(Vector2 position, Vector2 direction, int damage, bool boss)
     {

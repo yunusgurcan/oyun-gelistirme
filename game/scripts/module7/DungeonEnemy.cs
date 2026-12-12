@@ -155,6 +155,7 @@ public partial class DungeonEnemy : CharacterBody2D
     {
         if (State == EnemyState.Death) return;
         Health = Math.Max(0, Health - damage);
+        Game.ReportEnemyHit(GlobalPosition, Kind);
         if (Health == 0)
         {
             Change(EnemyState.Death);

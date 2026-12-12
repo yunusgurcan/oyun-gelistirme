@@ -23,7 +23,7 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Yıldız toplama
 | 5 | Godot C# ile hareket, fizik, animasyon ve platform oyunu | Tamamlandı |
 | 6 | Savaş, envanter, XP, yetenek, dalga, ekonomi ve JSON kayıt | Tamamlandı |
 | 7 | Zindan, ileri TileSet, navigasyon, düşman yapay zekâsı, boss, NPC ve denge | Tamamlandı |
-| 8 | Kullanıcı belirleyecek | Bekliyor |
+| 8 | Arayüz, ses, müzik, parçacık, shader ve oyun hissi | Prototip hazır; Audacity/LMMS kurulumu bekliyor |
 | 9 | Kullanıcı belirleyecek | Bekliyor |
 | 10 | Kullanıcı belirleyecek | Bekliyor |
 
@@ -40,6 +40,8 @@ Modül 5 ayrıntıları: [ders notları](docs/modul-5.md), [durum](docs/modul-5-
 Modül 6 ayrıntıları: [ders notları](docs/modul-6.md), [durum](docs/modul-6-durum.md). Godot'ta `game/scenes/progression_arena.tscn` sahnesini açıp F6 ile çalıştırın.
 
 Modül 7 ayrıntıları: [ders notları](docs/modul-7.md), [durum](docs/modul-7-durum.md), [denge tablosu](docs/modul-7-denge.csv). Godot'ta `game/scenes/module7_dungeon.tscn` sahnesini açıp F6 ile çalıştırın.
+
+Modül 8 ayrıntıları: [ders notları](docs/modul-8.md), [durum](docs/modul-8-durum.md). Yeni arayüzlü oyunu `game/scenes/module8_polished_dungeon.tscn` sahnesinden F6 ile çalıştırın.
 
 GitHub deposu: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Yerel `main` branch'i `origin/main` dalını izliyor.
 
