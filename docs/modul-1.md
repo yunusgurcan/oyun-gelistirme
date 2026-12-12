@@ -66,7 +66,7 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **6.3–6.5** Yerel Git deposu, `.gitignore`, ilk commit ve branch ayrıca doğrulama dosyasında kayıtlıdır.
 
-**6.6–6.7** Kullanıcının verdiği GitHub adresi `origin` olarak ayarlandı. Bu ortamdan `github.com:443` bağlantısı kurulamadığı için gönderim yapılmadı; uzak depo içeriği doğrulanamadı.
+**6.6–6.7** Kullanıcının verdiği GitHub adresi `origin` olarak ayarlandı. Kullanıcı `main` dalını başarılı biçimde gönderdi; yerel Git dalı `origin/main` dalını izliyor.
 
 ## Ders 7 — Godot arayüzü
 
