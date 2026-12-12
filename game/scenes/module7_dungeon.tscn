@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/module7/DungeonGame.cs" id="1_dungeon"]
+
+[node name="Module7Dungeon" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_dungeon")
+Seed = 7319

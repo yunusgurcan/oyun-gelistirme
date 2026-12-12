@@ -1,0 +1,7 @@
+tur,taban_can,taban_hasar,hiz,algilama_px,saldiri_menzili_px,bekleme_sn,odul_altin,rol
+Melee,24,5,42,105,17,1.15,6,yakin baski
+Ranged,16,4,34,125,96,1.70,9,menzilli ates
+Fast,13,3,68,115,15,0.80,8,hizli baski
+Tank,55,8,24,90,20,1.80,16,dayaniklilik
+Support,19,2,30,120,80,2.20,11,grup iyilestirme
+Boss,180,10,36,190,27,1.60,75,iki asamali muhafiz
