@@ -24,7 +24,7 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Yıldız toplama
 | 6 | Savaş, envanter, XP, yetenek, dalga, ekonomi ve JSON kayıt | Tamamlandı |
 | 7 | Zindan, ileri TileSet, navigasyon, düşman yapay zekâsı, boss, NPC ve denge | Tamamlandı |
 | 8 | Arayüz, ses, müzik, parçacık, shader ve oyun hissi | Tamamlandı |
-| 9 | Kullanıcı belirleyecek | Bekliyor |
+| 9 | SOLID, bileşenler, desenler, havuzlar, veri, servisler, performans ve test | Tamamlandı |
 | 10 | Kullanıcı belirleyecek | Bekliyor |
 
 Modül 1 ayrıntıları: [ders notları](docs/modul-1.md), [GDD](docs/GDD.md), [durum ve doğrulama](docs/modul-1-durum.md).
@@ -42,6 +42,8 @@ Modül 6 ayrıntıları: [ders notları](docs/modul-6.md), [durum](docs/modul-6-
 Modül 7 ayrıntıları: [ders notları](docs/modul-7.md), [durum](docs/modul-7-durum.md), [denge tablosu](docs/modul-7-denge.csv). Godot'ta `game/scenes/module7_dungeon.tscn` sahnesini açıp F6 ile çalıştırın.
 
 Modül 8 ayrıntıları: [ders notları](docs/modul-8.md), [durum](docs/modul-8-durum.md). Yeni arayüzlü oyunu `game/scenes/module8_polished_dungeon.tscn` sahnesinden F6 ile çalıştırın.
+
+Modül 9 ayrıntıları: [mimari ve ders notları](docs/modul-9.md), [durum](docs/modul-9-durum.md), [performans ölçümü](docs/modul-9-performans.csv). Modüler arenayı `game/scenes/module9_modular_arena.tscn` sahnesinden F6 ile çalıştırın; otomatik test sahnesi `game/scenes/module9_verifier.tscn`.
 
 GitHub deposu: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Yerel `main` branch'i `origin/main` dalını izliyor.
 

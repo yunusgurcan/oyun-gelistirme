@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActorDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/module9/ActorDefinition.cs" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+Id = "ranged"
+DisplayName = "Okçu"
+MaxHealth = 17
+Speed = 35.0
+Damage = 4
+AttackCooldown = 1.5
+Range = 125.0
+Color = Color(0.58, 0.42, 0.75, 1)
+Ranged = true

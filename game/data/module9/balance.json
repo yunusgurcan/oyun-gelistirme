@@ -1,0 +1,7 @@
+{
+  "Version": 1,
+  "StartingWave": 1,
+  "EnemiesPerWave": 4,
+  "SpawnInterval": 1.1,
+  "MaximumEnemies": 24
+}

@@ -1,0 +1,3 @@
+scenario,iterations,allocated_bytes,elapsed_ticks,preloaded_objects,notes
+direct_new,20000,480000,1791,0,managed BulletState allocations
+generic_pool,20000,168,15536,64,managed BulletState rent and return

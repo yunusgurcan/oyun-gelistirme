@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ActorDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/module9/ActorDefinition.cs" id="1_actor"]
+
+[resource]
+script = ExtResource("1_actor")
+Id = "player"
+DisplayName = "Kaşif"
+MaxHealth = 80
+Speed = 95.0
+Damage = 9
+AttackCooldown = 0.34
+Range = 26.0
+Color = Color(0.37, 0.75, 0.9, 1)
