@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/module5/MovementLab.cs" id="1_lab"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 10.0
+
+[node name="MovementLab" type="Node2D"]
+texture_filter = 1
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(160, 90)
+script = ExtResource("1_lab")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Mode" type="Label" parent="."]
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 305.0
+offset_bottom = 31.0
+text = "8 YÖN (TAB: 4 YÖN)"
