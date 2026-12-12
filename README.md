@@ -1,6 +1,6 @@
 # Yıldız Toplayıcı
 
-Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun döngüsünde oyuncu yıldızları toplar. Modül 1 kapsamında ilk sahne ve karakter hareketi hazırlanmıştır; sonraki modüller kullanıcı tarafından belirlenir.
+Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun döngüsünde oyuncu yıldızları toplar. İlk sahne ve hareket, piksel sanat paketi ve animasyonlar hazırdır. `examples/ConsoleRpg` C# konularını çalışmak için bağımsız bir konsol oyunudur; sonraki modüller kullanıcı tarafından belirlenir.
 
 ## Klasörler
 
@@ -19,7 +19,7 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun 
 | 1 | Oyun geliştirmeye giriş, araçlar ve ilk sahne | Devam ediyor |
 | 2 | Piksel sanatı, LibreSprite, ikon ve karakter paketi | Çıktılar hazır; uygulama alıştırmaları bekliyor |
 | 3 | Piksel animasyonu, efektler, tileset ve sprite sheet | Tamamlandı |
-| 4 | Kullanıcı belirleyecek | Bekliyor |
+| 4 | C# temelleri ve konsol RPG | Tamamlandı |
 | 5 | Kullanıcı belirleyecek | Bekliyor |
 | 6 | Kullanıcı belirleyecek | Bekliyor |
 | 7 | Kullanıcı belirleyecek | Bekliyor |
@@ -33,6 +33,8 @@ Modül 2 ayrıntıları: [ders notları](docs/modul-2.md), [durum](docs/modul-2-
 
 Modül 3 ayrıntıları: [ders notları](docs/modul-3.md), [durum](docs/modul-3-durum.md). Animasyon galerisi: `game/scenes/animation_gallery.tscn` (F6 ile açıp çalıştırın; Tab sayfa değiştirir).
 
-GitHub deposu: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Kullanıcı ilk gönderimin başarılı olduğunu bildirdi; yerel `main` branch'i `origin/main` dalını izliyor.
+Modül 4 ayrıntıları: [ders notları](docs/modul-4.md), [durum](docs/modul-4-durum.md). Konsol RPG: `dotnet run --project examples/ConsoleRpg/ConsoleRpg.csproj` (`-- --demo` otomatik oynatır, `-- --self-test` kuralları doğrular).
+
+GitHub deposu: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Yerel `main` branch'i `origin/main` dalını izliyor.
 
 Bu depo sandbox hesabında oluşturulduğu için kullanıcı PowerShell'inde gönderim komutu: `git -c "safe.directory=C:/Users/Gürcan/Desktop/oyun" push -u origin main`. Bu, genel Git ayarlarını değiştirmez.
