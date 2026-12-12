@@ -42,7 +42,7 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **4.2** `examples/GameLoopDemo` bir C# konsol uygulamasıdır. `dotnet run --project examples/GameLoopDemo` ile FPS alıştırması çalışır.
 
-**4.3** VS Code kurulu. `.vscode/extensions.json` C# ve Godot Tools eklentilerini önerir. Eklenti yükleme denemesi `EACCES` hatasıyla başarısız oldu; kurulum bekliyor.
+**4.3** VS Code kurulu. C# ve Godot Tools eklentileri sistemde doğrulandı; `.vscode/extensions.json` bunları proje için de önerir.
 
 **4.4** `.vscode/settings.json` Godot EXE yolunu VS Code için ayarlar. Godot'ta **Editor Settings → Dotnet → Editor** bölümünden harici editör olarak VS Code seçilmeli. Gerekirse **Text Editor → External** içinde VS Code yürütülebilir dosyası ve `{project} --goto {file}:{line}:{col}` bayrakları ayarlanır.
 
@@ -66,7 +66,7 @@ Bu notlar listedeki on dersi uygulama dosyalarıyla eşler. Okuyup alıştırmal
 
 **6.3–6.5** Yerel Git deposu, `.gitignore`, ilk commit ve branch ayrıca doğrulama dosyasında kayıtlıdır.
 
-**6.6–6.7** GitHub deposu ve yükleme, dış ağa erişim ve GitHub hesabına bağlı işlem gerektirir. Yapılmadıkça tamamlandı işaretlenmez.
+**6.6–6.7** Kullanıcının verdiği GitHub adresi `origin` olarak ayarlandı. Bu ortamdan `github.com:443` bağlantısı kurulamadığı için gönderim yapılmadı; uzak depo içeriği doğrulanamadı.
 
 ## Ders 7 — Godot arayüzü
 
