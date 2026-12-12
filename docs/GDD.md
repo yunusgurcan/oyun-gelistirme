@@ -40,6 +40,8 @@ Basit kontrollerle 2D oyunlara yeni başlayan oyuncular. Tek oturum yaklaşık 1
 
 Sınırlı palet, koyu arka plan, yüksek kontrastlı mavi karakter ve altın yıldız. Piksel grafikler en yakın komşu filtreyle ölçeklenir. Sesler ilk MVP kapsamına alınmamıştır.
 
+Modül 2'de `game/assets/module2/palette.gpl` ortak paleti, 8×8 yıldız, 16×16 ikonlar ve 32×32 karakter varyantları hazırlandı. Envanter ikonları sanat alıştırmasıdır; mevcut oynanış sahnesine bağlanmamıştır.
+
 ## 7. Teknik yapı
 
 - Motor: Godot .NET 4.8; dil: C#; hedef framework: .NET 10.
