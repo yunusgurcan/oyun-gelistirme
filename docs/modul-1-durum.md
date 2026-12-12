@@ -35,7 +35,7 @@
 
 1. Godot ile `game/project.godot` dosyasını açın; F6 ile görsel sahneyi çalıştırıp yön tuşlarıyla hareketi gözlemleyin.
 2. Godot'un harici editör ayarında VS Code'u seçin; proje içindeki `.vscode/settings.json` Godot yolunu ayarlar.
-3. GitHub erişimi olan bir terminalden `git push -u origin main` çalıştırın veya GitHub bağlantısını bu çalışma ortamına açın. Uzak depoda mevcut dosyalar varsa önce onları inceleyin; zorla gönderim yapmayın.
+3. GitHub erişimi olan kullanıcı terminalinde, depo bu ortamın sandbox hesabı tarafından oluşturulduğu için `git -c "safe.directory=C:/Users/Gürcan/Desktop/oyun" push -u origin main` çalıştırın. Bu ayar yalnızca komuta uygulanır. Uzak depoda mevcut dosyalar varsa önce onları inceleyin; zorla gönderim yapmayın.
 4. Ders notlarındaki kavramları uygulamada deneyerek öğrenme ölçütlerini işaretleyin.
 
 **Silme kısıtı:** Bu modülde bilgisayardaki hiçbir mevcut yapı kaldırılmadı veya silinmedi.

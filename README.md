@@ -30,3 +30,5 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun 
 Modül 1 ayrıntıları: [ders notları](docs/modul-1.md), [GDD](docs/GDD.md), [durum ve doğrulama](docs/modul-1-durum.md).
 
 GitHub hedefi: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Yerel `origin` bu adrese ayarlıdır; ağ erişimi nedeniyle gönderim henüz doğrulanmadı.
+
+Bu depo sandbox hesabında oluşturulduğu için kullanıcı PowerShell'inde gönderim komutu: `git -c "safe.directory=C:/Users/Gürcan/Desktop/oyun" push -u origin main`. Bu, genel Git ayarlarını değiştirmez.
