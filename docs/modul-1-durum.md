@@ -9,7 +9,7 @@
 - [ ] C# geliştirme ortamının hazırlanması — .NET SDK ve VS Code kurulu; konsol uygulaması çalışıyor. Godot C# eklentisi ve editör entegrasyonu bekliyor.
 - [ ] LibreSprite kurulumu — kurulu bulunmadı; indirme için ağ bağlantısı gerekiyor.
 - [x] İlk piksel karakterinin çizilmesi — `game/assets/characters/player.png` gerçek 16×16 şeffaf PNG olarak üretildi ve görsel olarak incelendi.
-- [ ] Git ve GitHub entegrasyonu — yerel Git hazırlanıyor; GitHub deposu ve gönderimi yapılmadı.
+- [ ] Git ve GitHub entegrasyonu — yerel Git deposu, ilk commit ve `modul-1` branch'i hazır; GitHub deposu ve gönderimi yapılmadı.
 - [ ] Godot arayüzünün öğrenilmesi — panel rehberi hazır; uygulamada pratik bekliyor.
 - [ ] Node ve Scene mimarisinin öğrenilmesi — rehber ve sahne ağacı hazır; uygulamada pratik bekliyor.
 - [ ] İlk oyun sahnesinin çalıştırılması — `main.tscn` hazır; Godot .NET olmadan çalıştırılamadı.
@@ -20,6 +20,7 @@
 | Kontrol | Sonuç |
 | --- | --- |
 | Git | 2.55.0.windows.5 kurulu; genel ad ve e-posta ayarlı |
+| Yerel repository | `main` üzerinde `0b3574c` ilk commit; `modul-1` branch'i oluşturuldu |
 | .NET SDK | 9.0.318 ve 10.0.401 kurulu |
 | VS Code | 1.149.0 kurulu; eklenti listesi/kurulumu erişim kısıtı nedeniyle doğrulanamadı |
 | GameLoopDemo | Çalıştı; 30/60/120 FPS için 80,00 piksel sonucu |
@@ -27,7 +28,7 @@
 | Godot .NET | Kurulu değil; indirme engellendi |
 | LibreSprite | Kurulu değil; indirme engellendi |
 | Godot C# derlemesi | `Godot.NET.Sdk/4.8.0` paketi bulunmadı; ağ erişimi olmadığı için doğrulanamadı |
-| GitHub | `gh` kurulu değil; dış ağa erişim yok; uzak depo oluşturulmadı |
+| GitHub | `gh` kurulu değil; dış ağa ve tarayıcı erişimi yok; uzak depo oluşturulmadı |
 
 ## Sonraki doğrulama adımları
 
