@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
-[ext_resource type="Texture2D" path="res://assets/characters/player.png" id="2_player_texture"]
 
 [node name="Main" type="Node2D"]
 texture_filter = 1
@@ -10,8 +9,7 @@ texture_filter = 1
 position = Vector2(160, 90)
 script = ExtResource("1_player")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player"]
-texture = ExtResource("2_player_texture")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 
 [node name="Instructions" type="Label" parent="."]
 offset_left = 8.0

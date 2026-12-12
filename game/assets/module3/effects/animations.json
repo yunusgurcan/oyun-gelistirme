@@ -1,0 +1,101 @@
+﻿{
+    "frame_width":  16,
+    "frame_height":  16,
+    "columns":  6,
+    "animations":  {
+                       "bouncing_ball":  {
+                                             "row":  0,
+                                             "frames":  6,
+                                             "durations_ms":  [
+                                                                  90,
+                                                                  90,
+                                                                  90,
+                                                                  90,
+                                                                  90,
+                                                                  90
+                                                              ],
+                                             "loop":  true
+                                         },
+                       "fire":  {
+                                    "row":  1,
+                                    "frames":  4,
+                                    "durations_ms":  [
+                                                         100,
+                                                         100,
+                                                         100,
+                                                         100
+                                                     ],
+                                    "loop":  true
+                                },
+                       "smoke":  {
+                                     "row":  2,
+                                     "frames":  5,
+                                     "durations_ms":  [
+                                                          110,
+                                                          110,
+                                                          110,
+                                                          110,
+                                                          150
+                                                      ],
+                                     "loop":  true
+                                 },
+                       "water":  {
+                                     "row":  3,
+                                     "frames":  4,
+                                     "durations_ms":  [
+                                                          130,
+                                                          130,
+                                                          130,
+                                                          130
+                                                      ],
+                                     "loop":  true
+                                 },
+                       "explosion":  {
+                                         "row":  4,
+                                         "frames":  6,
+                                         "durations_ms":  [
+                                                              60,
+                                                              60,
+                                                              70,
+                                                              80,
+                                                              90,
+                                                              110
+                                                          ],
+                                         "loop":  false
+                                     },
+                       "magic":  {
+                                     "row":  5,
+                                     "frames":  5,
+                                     "durations_ms":  [
+                                                          90,
+                                                          90,
+                                                          90,
+                                                          90,
+                                                          120
+                                                      ],
+                                     "loop":  false
+                                 },
+                       "hit":  {
+                                   "row":  6,
+                                   "frames":  4,
+                                   "durations_ms":  [
+                                                        55,
+                                                        60,
+                                                        75,
+                                                        110
+                                                    ],
+                                   "loop":  false
+                               },
+                       "particles":  {
+                                         "row":  7,
+                                         "frames":  4,
+                                         "durations_ms":  [
+                                                              90,
+                                                              90,
+                                                              90,
+                                                              90
+                                                          ],
+                                         "loop":  true
+                                     }
+                   }
+}

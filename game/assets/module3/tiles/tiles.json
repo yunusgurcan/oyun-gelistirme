@@ -1,0 +1,71 @@
+﻿{
+    "tile_width":  16,
+    "tile_height":  16,
+    "columns":  4,
+    "tiles":  {
+                  "grass":  {
+                                "x":  0,
+                                "y":  0
+                            },
+                  "dirt":  {
+                               "x":  1,
+                               "y":  0
+                           },
+                  "stone":  {
+                                "x":  2,
+                                "y":  0
+                            },
+                  "wall":  {
+                               "x":  3,
+                               "y":  0
+                           },
+                  "water":  {
+                                "x":  0,
+                                "y":  1
+                            },
+                  "path":  {
+                               "x":  1,
+                               "y":  1
+                           },
+                  "tree":  {
+                               "x":  2,
+                               "y":  1
+                           },
+                  "plant":  {
+                                "x":  3,
+                                "y":  1
+                            },
+                  "grass_dirt_top":  {
+                                         "x":  0,
+                                         "y":  2
+                                     },
+                  "grass_dirt_bottom":  {
+                                            "x":  1,
+                                            "y":  2
+                                        },
+                  "grass_dirt_left":  {
+                                          "x":  2,
+                                          "y":  2
+                                      },
+                  "grass_dirt_right":  {
+                                           "x":  3,
+                                           "y":  2
+                                       },
+                  "dungeon_floor":  {
+                                        "x":  0,
+                                        "y":  3
+                                    },
+                  "dungeon_wall":  {
+                                       "x":  1,
+                                       "y":  3
+                                   },
+                  "dungeon_corner":  {
+                                         "x":  2,
+                                         "y":  3
+                                     },
+                  "dungeon_door":  {
+                                       "x":  3,
+                                       "y":  3
+                                   }
+              }
+}

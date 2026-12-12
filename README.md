@@ -18,7 +18,7 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun 
 | --- | --- | --- |
 | 1 | Oyun geliştirmeye giriş, araçlar ve ilk sahne | Devam ediyor |
 | 2 | Piksel sanatı, LibreSprite, ikon ve karakter paketi | Çıktılar hazır; uygulama alıştırmaları bekliyor |
-| 3 | Kullanıcı belirleyecek | Bekliyor |
+| 3 | Piksel animasyonu, efektler, tileset ve sprite sheet | Tamamlandı |
 | 4 | Kullanıcı belirleyecek | Bekliyor |
 | 5 | Kullanıcı belirleyecek | Bekliyor |
 | 6 | Kullanıcı belirleyecek | Bekliyor |
@@ -30,6 +30,8 @@ Godot .NET ve C# ile geliştirilen küçük bir 2D piksel oyun. Hedeflenen oyun 
 Modül 1 ayrıntıları: [ders notları](docs/modul-1.md), [GDD](docs/GDD.md), [durum ve doğrulama](docs/modul-1-durum.md).
 
 Modül 2 ayrıntıları: [ders notları](docs/modul-2.md), [durum](docs/modul-2-durum.md), [görsel önizleme](docs/modul-2-onizleme.png).
+
+Modül 3 ayrıntıları: [ders notları](docs/modul-3.md), [durum](docs/modul-3-durum.md). Animasyon galerisi: `game/scenes/animation_gallery.tscn` (F6 ile açıp çalıştırın; Tab sayfa değiştirir).
 
 GitHub deposu: [yunusgurcan/oyun-gelistirme](https://github.com/yunusgurcan/oyun-gelistirme). Kullanıcı ilk gönderimin başarılı olduğunu bildirdi; yerel `main` branch'i `origin/main` dalını izliyor.
 
