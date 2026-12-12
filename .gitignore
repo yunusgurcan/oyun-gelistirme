@@ -1,0 +1,19 @@
+# Godot tarafından yeniden üretilebilir dosyalar
+.godot/
+.mono/
+
+# .NET çıktıları
+**/bin/
+**/obj/
+*.user
+*.userprefs
+
+# Taşınabilir uygulamalar ve indirilen arşivler
+tools/
+*.zip
+.local-appdata/
+.nuget-packages/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db

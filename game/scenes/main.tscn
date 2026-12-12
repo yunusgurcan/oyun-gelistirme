@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/characters/player.png" id="2_player_texture"]
+
+[node name="Main" type="Node2D"]
+texture_filter = 1
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(160, 90)
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_player_texture")
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 310.0
+offset_bottom = 32.0
+text = "YILDIZ TOPLAYICI  |  OKLAR: HAREKET"
